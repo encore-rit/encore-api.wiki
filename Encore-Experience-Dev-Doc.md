@@ -58,3 +58,5 @@ A non-interactive display of the 30 latest pictures taken and shared by users, u
 ## API
 
 *Node.js server* | Node.js, MongoDB, Express, Socket.io
+
+The API communicates via HTTP for everything except for queue operations which needed the server to be able to push messages to the client, for these operations Socket.io is used instead.
