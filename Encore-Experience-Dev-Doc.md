@@ -39,7 +39,7 @@ This allows the application to handle a large number of users waiting at a given
 
 When the booth starts up it takes the next user available from the queue. If a user was currently taking a picture (e.g. the booth was refreshed or crashed in the middle of a session) the server sends back that user, otherwise it sends back the next user in the queue. If no users are available it sets up an event listener to be notified when a new user is added to the queue.
 
-When the booth receives a user it plays a background music video until the user initiates the experience by clicking on a large button (hooked up to the Electron app via the robotic's library `johnny-five`) setup in front of the display. After this it cuts the video and takes three pictures on a loop (using the UNIX tool gPhoto2 flag `--capture-and-download`). After all 3 pictures are taken it shows the user a preview and meanwhile posts them to imgur, adds references to them in the DB, and deletes them from the local filesystem.
+When the booth receives a user it plays a background music video until the user initiates the experience by clicking on a large button (hooked up to the Electron app via the robotic's library `johnny-five`) setup in front of the display. After this it cuts the video and takes three pictures on a loop (using the UNIX tool gPhoto2 flag `--capture-and-download`). After all 3 pictures are taken it shows the user a preview and meanwhile posts them to imgur, adds references to them in the DB, adds the user to the queue of users waiting to edit a picture (internally `EDITORS`), and deletes them from the local filesystem.
 
 After a brief delay it restarts the process.
 
@@ -47,12 +47,14 @@ After a brief delay it restarts the process.
 
 *Web app* | iPad
 
+This can be setup with 1 to N iPads, each iPad displays the list of users waiting to edit identified by their artist/stage name pair. This leaves it up to the users to queue themselves and select their own pictures. The app lets them look at their pictures and select one to edit with a snapchat-esque filter/drawing experience. They can then choose whether to let us share the images, and add an email so we can send them their picture later.
 
 ### Mosaic
 
 *Web app* | 4 TVs
 
+A non-interactive display of the 30 latest pictures taken and shared by users, updated on a timed loop.
 
 ## API
 
-*Node.js server* | Node.js, MongoDB
+*Node.js server* | Node.js, MongoDB, Express, Socket.io
